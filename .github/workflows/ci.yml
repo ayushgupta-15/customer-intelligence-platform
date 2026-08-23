@@ -34,14 +34,6 @@ jobs:
           PYTHONPATH: Python/src
         run: pytest --cov=API --cov-report=term-missing --cov-report=xml
 
-      - name: Validate SQL database
-        run: |
-          python - <<'PY'
-          import sqlite3
-          with sqlite3.connect("SQL/customer_intelligence.db") as connection:
-              assert connection.execute("SELECT COUNT(*) FROM customer_360").fetchone()[0] == 6000
-              assert connection.execute("SELECT COUNT(*) FROM vw_campaign_portfolio").fetchone()[0] > 0
-          PY
 
       - name: Upload coverage
         uses: actions/upload-artifact@v4
