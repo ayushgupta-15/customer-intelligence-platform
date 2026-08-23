@@ -2,17 +2,17 @@ from __future__ import annotations
 
 import sqlite3
 from pathlib import Path
+from unittest.mock import MagicMock
 
+import numpy as np
 import pytest
+from API import main as api_main
 from API.main import _clv_band, _risk_band, app
 from fastapi.testclient import TestClient
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 # Mock the models for testing the API in CI where models don't exist
-from unittest.mock import MagicMock
-import numpy as np
-from API import main as api_main
 
 api_main.CHURN_MODEL = MagicMock()
 api_main.CHURN_MODEL.predict_proba.return_value = np.array([[0.1, 0.45]])
