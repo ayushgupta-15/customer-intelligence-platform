@@ -9,6 +9,18 @@ from fastapi.testclient import TestClient
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
+# Mock the models for testing the API in CI where models don't exist
+from unittest.mock import MagicMock
+import numpy as np
+from API import main as api_main
+
+api_main.CHURN_MODEL = MagicMock()
+api_main.CHURN_MODEL.predict_proba.return_value = np.array([[0.1, 0.45]])
+api_main.CHURN_THRESHOLD = 0.5
+api_main.CLV_MODEL = MagicMock()
+api_main.CLV_MODEL.predict.return_value = [2000.0]
+api_main.MODEL_METADATA = {"explainability": {"method": "shap_permutation_explainer"}}
+
 
 def test_api_health() -> None:
     response = TestClient(app).get("/health")
@@ -57,6 +69,39 @@ def test_api_rejects_invalid_features() -> None:
         },
     )
     assert response.status_code == 422
+
+
+def test_api_503_when_models_not_loaded() -> None:
+    # Temporarily unset models
+    original_churn = api_main.CHURN_MODEL
+    api_main.CHURN_MODEL = None
+    
+    response = TestClient(app).post(
+        "/score",
+        json={
+            "recency_days": 14,
+            "frequency_26w": 4,
+            "monetary_26w": 12450.0,
+            "avg_basket_value_26w": 3112.5,
+            "discount_rate_26w": 0.16,
+            "category_diversity_26w": 3,
+            "avg_purchase_interval_days": 10.0,
+            "campaign_exposure_26w": 1,
+            "coupon_exposure_26w": 5,
+            "coupon_redemptions_26w": 2,
+            "coupon_redemption_rate_26w": 0.5,
+            "tenure_days": 350.0,
+            "consent_flag": 1.0,
+        }
+    )
+    assert response.status_code == 503
+    
+    # Check health endpoint when degraded
+    response = TestClient(app).get("/health")
+    assert response.json()["status"] == "degraded"
+    
+    # Restore models
+    api_main.CHURN_MODEL = original_churn
 
 
 @pytest.mark.parametrize(
