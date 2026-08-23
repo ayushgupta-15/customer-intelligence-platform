@@ -33,3 +33,4 @@ Data/Raw/*
 Data/*.zip
 SQL/*.db
 Models/*.joblib
+Data/Processed/*
