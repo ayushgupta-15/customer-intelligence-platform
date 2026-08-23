@@ -1,0 +1,48 @@
+{
+  "project": "Customer Intelligence, CLV & Churn Prediction Platform",
+  "company": "Dunnhumby Retail",
+  "seed": 20260727,
+  "data_period": [
+    "2018-01-01",
+    "2019-12-12"
+  ],
+  "production_snapshot": "2019-09-12",
+  "churn_horizon_days": 90,
+  "clv_horizon_weeks": 26,
+  "churn_champion": "Random Forest (calibrated champion)",
+  "clv_champion": "Random Forest Regressor",
+  "churn_threshold": 0.24,
+  "feature_columns": [
+    "recency_days",
+    "frequency_26w",
+    "monetary_26w",
+    "avg_basket_value_26w",
+    "discount_rate_26w",
+    "category_diversity_26w",
+    "avg_purchase_interval_days",
+    "campaign_exposure_26w",
+    "coupon_exposure_26w",
+    "coupon_redemptions_26w",
+    "coupon_redemption_rate_26w",
+    "tenure_days",
+    "consent_flag"
+  ],
+  "explainability": {
+    "method": "shap_permutation_explainer",
+    "sample_size": 60,
+    "background_size": 24,
+    "feature_count": 13,
+    "additivity_mean_absolute_error": 1.5525775109992422e-17
+  },
+  "python_version": "3.14.4",
+  "sklearn_version": "1.9.0",
+  "raw_rows": {
+    "transaction_data": 2581266,
+    "hh_demographic": 801,
+    "product": 92353,
+    "campaign_table": 7208,
+    "campaign_desc": 30,
+    "coupon": 124548,
+    "coupon_redempt": 2318
+  }
+}

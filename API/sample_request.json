@@ -1,0 +1,16 @@
+{
+  "customer_id": "C-10024",
+  "recency_days": 14,
+  "frequency_26w": 4,
+  "monetary_26w": 12450.0,
+  "avg_basket_value_26w": 3112.5,
+  "discount_rate_26w": 0.16,
+  "category_diversity_26w": 3,
+  "avg_purchase_interval_days": 10.0,
+  "campaign_exposure_26w": 1,
+  "coupon_exposure_26w": 5,
+  "coupon_redemptions_26w": 2,
+  "coupon_redemption_rate_26w": 0.5,
+  "tenure_days": 350.0,
+  "consent_flag": 1.0
+}
