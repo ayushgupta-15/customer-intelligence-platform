@@ -92,7 +92,7 @@ def run_pipeline(use_synthetic: bool = False, seed: int = CONFIG.seed) -> dict[s
     if use_synthetic:
         logger.warning("Using synthetic data generation for local development/testing ONLY.")
         logger.warning("Synthetic data is not used for reported portfolio results.")
-        generated = generate_all(seed)
+        generate_all(seed)
         # Adapt synthetic data strictly to map to the real Dunnhumby names to avoid breaking the pipeline downstream
         raise NotImplementedError("Synthetic adapter to Dunnhumby schema not implemented. Please use real data.")
 

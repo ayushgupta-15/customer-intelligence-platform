@@ -1,5 +1,4 @@
 import datetime
-import platform
 from pathlib import Path
 from typing import Any
 
@@ -132,7 +131,7 @@ def predict_customer(features: CustomerFeatures) -> PredictionResponse:
     predicted_clv = float(CLV_MODEL.predict(df)[0])
 
     return PredictionResponse(
-        timestamp=datetime.datetime.now(datetime.timezone.utc).isoformat(),
+        timestamp=datetime.datetime.now(datetime.UTC).isoformat(),
         churn_probability=round(churn_prob, 4),
         predicted_churn=churn_prob >= CHURN_THRESHOLD,
         predicted_clv_12m=round(predicted_clv, 2),
